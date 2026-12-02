@@ -701,7 +701,6 @@ The contribution summary below is based on the repository's commit history, supp
 - Built the Kubernetes, Fly.io, GitHub Actions, backup CronJob, and DigitalOcean serverless deployment configurations and authored the deployment runbook.
 - Integrated Redis-backed WebSockets, email subscriptions and notifications, employee management, multi-region configuration, monitoring updates, the demo script, and the AI usage log.
 
-**Key commits:** `5409ada`, `797a212`, `aeb41cc`, `32463a9`, `b791562`, `b902910`, `7f670c3`, `fd560e3`
 
 ### Huiying Yu
 
@@ -710,7 +709,6 @@ The contribution summary below is based on the repository's commit history, supp
 - Added Prometheus/Grafana monitoring documentation and the service dashboard configuration.
 - Updated the README's team responsibilities and project documentation.
 
-**Key commits:** `0856152`, `6ad18d6`, `779c679`
 
 ### Jinghan Song
 
@@ -718,15 +716,15 @@ The contribution summary below is based on the repository's commit history, supp
 - Helped prepare and refine the visual presentation slides used to communicate the system architecture, implemented features, and demonstration flow.
 - Supported the team in presenting the project's functionality and cloud-native design clearly during the final presentation.
 
-**Non-code contribution:** Live demonstration and visual presentation materials.
 
 ### Xuhui Zhang
 
-- Implemented the WebSocket endpoint and connection manager for live inventory updates.
-- Added Redis Pub/Sub support so real-time events can be distributed across multiple backend replicas.
-- Integrated inventory create, update, delete, restock, and withdrawal operations with real-time event broadcasting.
+- Designed the real-time inventory update architecture using FastAPI WebSockets and Redis Pub/Sub, enabling inventory changes to be delivered to connected users without refreshing the page.
+- Implemented the WebSocket endpoint and connection manager to establish client connections, track active users, handle disconnections, and broadcast structured inventory events.
+- Added Redis Pub/Sub integration to distribute real-time messages between multiple backend instances, ensuring users receive consistent updates regardless of which server they connect to.
+- Integrated event broadcasting into inventory creation, modification, deletion, restocking, and withdrawal operations, including relevant item and quantity-change information.
+- Participated in integration testing and workflow verification to ensure WebSocket connections, Redis messaging, and inventory operations worked together reliably.
 
-**Key commit:** `bf0c9cb`
 
 ---
 
