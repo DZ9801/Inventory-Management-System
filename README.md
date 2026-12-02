@@ -49,13 +49,13 @@ A cloud-native inventory management application with real-time stock tracking, r
 
 ## Team Information
 
-**[Member 1] — Backend Core:** FastAPI application structure, authentication system (JWT + RBAC), all core CRUD endpoints (items, categories, locations, alerts, dashboard), and automated backend unit and integration tests.
+**Wenxi Chen (1003795761) — Backend, Infrastructure & Integration:** FastAPI backend, authentication and RBAC, inventory business logic, database schema and migrations, automated tests, Docker/Kubernetes/Fly.io deployment, CI/CD, serverless notifications, multi-region support, and final integration.
 
-**[Member 2] — Data & Real-Time Layer:** Database schema design, Alembic migrations, seed data scripts, WebSocket real-time update system with Redis Pub/Sub, search/filter/dashboard endpoints, and the audit log system.
+**Huiying Yu (1012487667) — Frontend & Monitoring:** Next.js inventory interface, authentication and dashboard pages, low-stock workflows, frontend documentation, Prometheus/Grafana monitoring configuration, and project documentation updates.
 
-**[Member 3] — Infrastructure & Deployment:** Docker multi-stage builds, Docker Compose configuration, all Kubernetes manifests (Deployments, StatefulSet, Services, PVCs, Secrets), Fly.io deployment, edge routing configuration, automated database backup CronJob, and CI/CD pipeline (GitHub Actions).
+**Jinghan Song (1005992204) — Presentation & Visual Communication:** Contributed to the live project demonstration and the preparation of the visual presentation slides.
 
-**[Member 4] — Frontend & Monitoring:** Next.js frontend (all pages, components, and WebSocket client hooks), serverless low-stock alert function (DO Functions + SendGrid), Prometheus metrics integration (custom gauges and `/metrics` endpoint), Grafana dashboard configuration, and alerting rules.
+**Xuhui Zhang (1007287482) — Real-Time Inventory Updates:** WebSocket endpoint and connection management, Redis Pub/Sub integration, and inventory event broadcasting for create, update, delete, restock, and withdrawal operations.
 
 All four members will collaborate on architecture decisions, code reviews via GitHub pull requests, and integration testing.
 
@@ -691,30 +691,42 @@ For concrete examples of AI interactions, corrections, and verification steps, s
 
 ## Individual Contributions
 
-### [Member 1 Name]
+The contribution summary below is based on the repository's commit history, supplemented by the team's non-code presentation work. Merge commits are omitted where a corresponding feature commit identifies the implementation work.
 
-- Designed and implemented the backend API (FastAPI application structure, all route handlers, Pydantic schemas, and business logic services)
-- Implemented JWT authentication and role-based access control middleware
-- Set up PostgreSQL database schema and Alembic migrations
-- Implemented WebSocket real-time update system with Redis Pub/Sub
-- Configured Prometheus metrics endpoint and custom application metrics
-- Wrote backend unit and integration tests
-- Authored the final report and `ai-session.md`
+### Wenxi Chen
 
-**Key commits:** `feat(api): implement item CRUD endpoints`, `feat(auth): add JWT auth with RBAC`, `feat(ws): real-time WebSocket updates with Redis pub/sub`, `feat(metrics): add Prometheus custom metrics`
+- Established the repository structure, local environment checks, infrastructure guide, Docker Compose stack, and initial Next.js/FastAPI scaffolding.
+- Implemented the backend MVP, including JWT authentication and RBAC, PostgreSQL models and Alembic migrations, inventory/category/location/alert APIs, dashboard and audit-log services, and seed data.
+- Added 34 backend tests covering authentication, items, categories, and health endpoints.
+- Built the Kubernetes, Fly.io, GitHub Actions, backup CronJob, and DigitalOcean serverless deployment configurations and authored the deployment runbook.
+- Integrated Redis-backed WebSockets, email subscriptions and notifications, employee management, multi-region configuration, monitoring updates, the demo script, and the AI usage log.
 
-### [Member 2 Name]
+**Key commits:** `5409ada`, `797a212`, `aeb41cc`, `32463a9`, `b791562`, `b902910`, `7f670c3`, `fd560e3`
 
-- Designed and built the Next.js frontend (all pages, components, and hooks)
-- Created all Docker and Docker Compose configurations (multi-stage builds)
-- Authored all Kubernetes manifests (Deployments, StatefulSets, Services, PVCs, Secrets)
-- Configured and deployed the application to Fly.io (fly.toml, volumes, multi-region setup)
-- Set up Grafana dashboards and alerting rules
-- Implemented the serverless low-stock notification function on DigitalOcean Functions
-- Configured the CI/CD pipeline with GitHub Actions
-- Implemented automated database backup via Kubernetes CronJob
+### Huiying Yu
 
-**Key commits:** `feat(frontend): build inventory dashboard and CRUD pages`, `infra(docker): multi-stage Dockerfiles and compose setup`, `infra(k8s): complete Kubernetes manifests`, `infra(fly): deploy to Fly.io with persistent volumes`, `feat(serverless): low-stock email alert function`
+- Built the main Next.js user experience, including login, dashboard, inventory CRUD, stock-level and low-stock views, and supporting API integration.
+- Added and refined frontend dependencies, styles, package configuration, and frontend documentation.
+- Added Prometheus/Grafana monitoring documentation and the service dashboard configuration.
+- Updated the README's team responsibilities and project documentation.
+
+**Key commits:** `0856152`, `6ad18d6`, `779c679`
+
+### Jinghan Song
+
+- Contributed to planning and delivering the live project demonstration.
+- Helped prepare and refine the visual presentation slides used to communicate the system architecture, implemented features, and demonstration flow.
+- Supported the team in presenting the project's functionality and cloud-native design clearly during the final presentation.
+
+**Non-code contribution:** Live demonstration and visual presentation materials.
+
+### Xuhui Zhang
+
+- Implemented the WebSocket endpoint and connection manager for live inventory updates.
+- Added Redis Pub/Sub support so real-time events can be distributed across multiple backend replicas.
+- Integrated inventory create, update, delete, restock, and withdrawal operations with real-time event broadcasting.
+
+**Key commit:** `bf0c9cb`
 
 ---
 
